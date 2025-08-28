@@ -1,0 +1,101 @@
+/* Base */
+:root{
+  --bg:#FFF7ED;            /* warm ivory */
+  --card:#FFFFFF;
+  --ink:#0F172A;           /* slate-900 */
+  --muted:#475569;         /* slate-600 */
+  --accent1:#FB923C;       /* orange-400 */
+  --accent2:#FDBA74;       /* orange-300 */
+  --nav:#F59E0B;           /* amber-500 */
+  --prompt:#0B2149;        /* dark navy */
+  --choice:#EAF2FF;        /* pale blue */
+  --ok:#D1FAE5;            /* green-100 */
+  --ng:#FEE2E2;            /* red-100 */
+  --chip:#E5E7EB;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+  color:var(--ink);
+  background: radial-gradient(1200px 400px at 50% -10%, #FFE7C4 0%, var(--bg) 60%, var(--bg) 100%);
+}
+
+/* App bar */
+.appbar{
+  position:sticky; top:0; z-index:10;
+  background: linear-gradient(180deg, var(--nav), #FDE68A);
+  border-bottom: 1px solid rgba(0,0,0,.05);
+  padding: 10px 14px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:22px}
+.brand .koala{display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:#FFF7ED; box-shadow: inset 0 0 0 2px rgba(0,0,0,.06)}
+
+.tabs{display:flex; gap:10px; flex-wrap:wrap}
+.tab{
+  padding:10px 14px; border:0; border-radius:12px; background:#fff; color:var(--ink);
+  font-weight:700; cursor:pointer; box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+.tab.active{background:#fff; outline:2px solid var(--accent2)}
+
+/* Pages */
+main{padding:16px; max-width:940px; margin-inline:auto}
+.page{display:none}
+.page.active{display:block}
+
+.card{
+  background:var(--card); border-radius:18px; padding:18px; box-shadow: 0 10px 24px rgba(2,6,23,.08);
+}
+
+.hero{ text-align:center; padding:24px 18px }
+.hero h1{margin:0 0 8px; font-size:28px}
+.hero p{color:var(--muted)}
+.hint{font-size:14px; color:var(--muted)}
+
+.cta-row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:12px}
+
+.btn{
+  padding:12px 16px; border-radius:14px; border:0; background:#E5E7EB; font-weight:800; cursor:pointer;
+  box-shadow:0 2px 0 rgba(0,0,0,.05);
+}
+.btn.primary{background:linear-gradient(180deg, var(--accent2), var(--accent1)); color:#111827}
+.btn.danger{background:#FEE2E2; color:#B91C1C}
+.btn:disabled{opacity:.6; cursor:not-allowed}
+
+.hud{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:10px}
+.chip{background:var(--chip); padding:8px 12px; border-radius:999px; font-weight:700}
+.tts-bar{display:flex; gap:18px; align-items:center; color:var(--muted); margin:10px 0 8px}
+.tts-bar .range{display:flex; align-items:center; gap:6px}
+
+.prompt{
+  background:var(--prompt); color:white; border-radius:18px; padding:20px; font-size:24px; font-weight:800; text-align:center;
+}
+.romaji{ text-align:center; color:#64748B; font-style:italic; margin-top:6px; min-height: 20px }
+
+.choices{ margin-top:16px; display:grid; gap:12px }
+.choice{
+  background:var(--choice); border-radius:16px; padding:16px; text-align:center; font-weight:800; font-size:20px;
+  cursor:pointer; box-shadow: inset 0 -2px 0 rgba(0,0,0,.06), 0 1px 0 rgba(0,0,0,.05);
+}
+.choice.correct{ background: var(--ok) }
+.choice.incorrect{ background: var(--ng) }
+.choice[disabled]{ pointer-events:none; opacity:.9 }
+
+.actions{ display:flex; gap:10px; margin-top:14px; justify-content:flex-start }
+
+.scoreline{font-size:18px}
+.missed.hidden{display:none}
+#missedList{line-height:1.6}
+
+.settings-grid{ display:grid; gap:14px; grid-template-columns:1fr; max-width:520px }
+
+footer.footer{ text-align:center; padding:24px; color:var(--muted) }
+
+/* Responsive tweaks */
+@media (min-width: 720px){
+  .prompt{font-size:28px}
+  .choice{font-size:20px}
+  .hero h1{font-size:34px}
+}
